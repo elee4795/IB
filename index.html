@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>2026 표선중학교 학생 주도 프로젝트 발표회</title>
 <meta name="claude:search" content="중학교 학생 주도 프로젝트 발표회의 동아리별 소개 자료를 학년별로 모아 보는 전시 사이트입니다. 1학년 마을 프로젝트, 2학년 배움-실천 프로젝트, 3학년 공동체 프로젝트 섹션의 카드를 눌러 발표 자료를 슬라이드 뷰어로 넘겨 봅니다. 바다와 한라산 일러스트, 귤빛 강조색의 포스터형 화면이며 자료는 열람 전용으로 저장과 복사를 막아 둡니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -395,8 +396,7 @@ async function draw(){
  $("prev").disabled=page===0;$("next").disabled=page===slides.length-1;
  if(typeof s==="string"){
   try{const im=await loadImg(s);
-   cv.width=im.naturalWidth;cv.height=im.naturalHeight;ctx.drawImage(im,0,0);
-   const k=cv.width/1600;ctx.save();ctx.scale(k,cv.height/900);watermark();ctx.restore();
+   cv.width=im.naturalWidth;cv.height=im.naturalHeight;ctx.drawImage(im,0,0); /* 워터마크는 이미지 파일에 새겨져 있음 */
   }catch{cv.width=1600;cv.height=900;ctx.fillStyle="#fff";ctx.fillRect(0,0,1600,900);ctx.fillStyle="#c8371e";ctx.font='40px "Noto Sans KR",sans-serif';ctx.fillText("자료를 불러오지 못했습니다.",120,450)}
  }else{cv.width=1600;cv.height=900;drawSample(s,g,it,page,slides.length);watermark()}
 }
