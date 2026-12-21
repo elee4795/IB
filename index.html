@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 표선중학교 학생 주도 프로젝트 발표회</title>
+<meta name="claude:search" content="중학교 학생 주도 프로젝트 발표회의 동아리별 소개 자료를 학년별로 모아 보는 전시 사이트입니다. 1학년 마을 프로젝트, 2학년 배움-실천 프로젝트, 3학년 공동체 프로젝트 섹션의 카드를 눌러 발표 자료를 슬라이드 뷰어로 넘겨 봅니다. 바다와 한라산 일러스트, 귤빛 강조색의 포스터형 화면이며 자료는 열람 전용으로 저장과 복사를 막아 둡니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f8fa,#08202c);--ink:light-dark(#0c2633,#e8f2f6);--sub:light-dark(#3f5d6a,#a9c3cd);
+ --sea:#0d5470;--deep:#08384c;--tang:#ff8a1f;--card:light-dark(#ffffff,#0f2f3e);--line:light-dark(#d5e3e9,#1f4757);
+ --g1:#ff8a1f;--g2:#1ba6a0;--g3:#3e6fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,canvas{-webkit-user-drag:none;user-drag:none}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);overflow-x:auto}
+nav b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:19px;margin-right:auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+nav a i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* hero */
+header{background:linear-gradient(#0b4a64,#0d5470);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:center}
+header p.k{margin:0 0 12px;font-weight:700;color:#ffd2a6}
+header h1{font-size:clamp(34px,5.4vw,58px)}
+header p.l{margin:18px 0 0;max-width:34em;color:#d6e8ef;font-size:17px}
+header .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+header .meta span{background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:14px}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* sections */
+section.grade{border-top:1px solid var(--line)}
+section.grade .head{display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;margin-bottom:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;color:#fff;font:400 26px "Do Hyeon",sans-serif;flex:none}
+section.grade h2{font-size:clamp(28px,3.6vw,40px)}
+section.grade .head p{margin:4px 0 0;color:var(--sub);max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0b2a3826}
+.card:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+.card .cv{aspect-ratio:16/9;display:flex;align-items:end;padding:14px;color:#fff;font:400 24px/1.15 "Do Hyeon",sans-serif;position:relative}
+.card .cv small{position:absolute;top:12px;right:12px;font:600 12px "Noto Sans KR",sans-serif;background:#00000038;padding:3px 9px;border-radius:999px}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .tm{font-size:14px;color:var(--sub);font-weight:600}
+.card .sm{font-size:15px;margin:0}
+.card .go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--sea)}
+:root[data-theme=dark] .card .go{color:#7fd3e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .go{color:#7fd3e6}}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:16px;color:var(--sub);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{font:600 15px "Noto Sans KR",sans-serif;min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.off{color:var(--sub);opacity:.6}
+.chip[aria-pressed=true]{background:var(--g3);border-color:var(--g3);color:#fff;opacity:1}
+.chip:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.cls{margin-bottom:32px}.cls[hidden]{display:none}
+.cls h3{font-size:24px;margin-bottom:14px;display:flex;align-items:baseline;gap:10px}
+.cls h3 span{font:600 14px "Noto Sans KR",sans-serif;color:var(--sub)}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+
+footer{background:var(--deep);color:#cfe3ea;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* viewer */
+#viewer{position:fixed;inset:0;z-index:50;background:#04141b;color:#fff;display:none;flex-direction:column}
+#viewer.open{display:flex}
+#viewer .top{display:flex;align-items:center;gap:12px;padding:10px max(3vw,12px)}
+#viewer .top div{flex:1}
+#viewer .top h3{font-size:22px}
+#viewer .top p{margin:0;font-size:14px;color:#a9c3cd;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#viewer button{font:600 15px "Noto Sans KR",sans-serif;background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer}
+#viewer button:hover{background:#ffffff33}
+#viewer button:focus-visible{outline:3px solid var(--tang)}
+#viewer button:disabled{opacity:.35;cursor:default}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px max(3vw,12px);position:relative;min-height:0}
+#cv{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 50px #0008;background:#fff}
+#shield{position:absolute;inset:0}
+#viewer .bot{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 12px 16px}
+#count{min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+#guard{position:fixed;inset:0;z-index:60;background:#08202c;display:none}
+@media print{body *{display:none!important}body::after{content:"이 자료는 인쇄할 수 없습니다.";display:block;padding:40px;font-size:20px}}
+</style>
+</head>
+<body oncontextmenu="return false" ondragstart="return false">
+
+<nav aria-label="학년별 이동">
+ <div class="wrap">
+  <b>표선중 프로젝트 발표회</b>
+  <a href="#grade1"><i style="background:var(--g1)"></i>1학년</a>
+  <a href="#grade2"><i style="background:var(--g2)"></i>2학년</a>
+  <a href="#grade3"><i style="background:var(--g3)"></i>3학년</a>
+ </div>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <div>
+   <p class="k">학생이 묻고, 찾고, 실천한 한 해</p>
+   <h1>2026 표선중학교<br>학생 주도 프로젝트 발표회</h1>
+   <p class="l">학년별 프로젝트 카드를 누르면 동아리 소개 자료를 바로 넘겨 볼 수 있습니다. 모든 자료는 이 화면에서만 열람할 수 있습니다.</p>
+   <div class="meta"><span>1학년 마을 프로젝트</span><span>2학년 배움-실천 프로젝트</span><span>3학년 공동체 프로젝트</span></div>
+  </div>
+  <svg viewBox="0 0 600 400" role="img" aria-label="한라산과 표선 바다 풍경 일러스트">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#ff9e57"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb3c0"/><stop offset="1" stop-color="#0a6b86"/></linearGradient>
+    <clipPath id="frame"><rect width="600" height="400" rx="28"/></clipPath>
+   </defs>
+   <g clip-path="url(#frame)">
+    <rect width="600" height="400" fill="url(#sky)"/>
+    <circle cx="430" cy="128" r="46" fill="#fff4d6"/>
+    <path d="M-10 250 C120 228 200 120 300 104 C400 120 470 210 610 240 L610 300 L-10 300Z" fill="#7a9db0"/>
+    <path d="M300 104 C330 110 360 140 384 168 L300 160Z" fill="#a8c3cf"/>
+    <path d="M276 112 Q300 98 324 112 Q300 120 276 112Z" fill="#e8f1f4"/>
+    <path d="M-10 268 C80 250 150 236 240 246 C330 256 420 238 610 256 L610 300 L-10 300Z" fill="#3f7d58"/>
+    <path d="M-10 282 C120 270 260 272 610 280 L610 300 L-10 300Z" fill="#2f6347"/>
+    <rect y="292" width="600" height="108" fill="url(#sea)"/>
+    <path d="M-10 292 C150 300 420 288 610 296 L610 316 C400 306 180 318 -10 308Z" fill="#f4e2bd"/>
+    <g stroke="#e9fbff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75">
+     <path d="M40 340 q20 -8 40 0 q20 8 40 0"/><path d="M300 360 q20 -8 40 0 q20 8 40 0"/><path d="M460 334 q20 -8 40 0 q20 8 40 0"/><path d="M150 378 q20 -8 40 0"/>
+    </g>
+    <!-- 돌하르방 -->
+    <g transform="translate(468 196)">
+     <ellipse cx="34" cy="104" rx="40" ry="8" fill="#00000030"/>
+     <path d="M6 40 Q6 18 34 18 Q62 18 62 40 L64 100 L4 100Z" fill="#3c3f44"/>
+     <path d="M34 18 Q62 18 62 40 L64 100 L40 100Z" fill="#2c2e32"/>
+     <path d="M10 6 Q34 -12 58 6 L58 22 L10 22Z" fill="#46494f"/>
+     <ellipse cx="24" cy="42" rx="7" ry="9" fill="#2a2c30"/><ellipse cx="44" cy="42" rx="7" ry="9" fill="#2a2c30"/>
+     <path d="M30 50 Q34 62 38 50Z" fill="#55585e"/>
+     <path d="M14 74 Q30 66 34 76 L14 82Z" fill="#55585e"/><path d="M54 70 Q38 64 34 72 L54 78Z" fill="#55585e"/>
+    </g>
+    <!-- 귤나무 -->
+    <g transform="translate(70 196)">
+     <rect x="26" y="50" width="10" height="44" fill="#6b4a2e"/>
+     <circle cx="31" cy="40" r="38" fill="#2f7a4a"/><circle cx="44" cy="30" r="22" fill="#3b8f58"/>
+     <g fill="#ff8a1f"><circle cx="14" cy="34" r="6"/><circle cx="36" cy="54" r="6"/><circle cx="52" cy="22" r="6"/><circle cx="22" cy="14" r="5"/><circle cx="56" cy="48" r="5"/></g>
+    </g>
+    <!-- 학교 -->
+    <g transform="translate(220 214)">
+     <rect x="0" y="22" width="150" height="58" fill="#f7f3ea"/>
+     <rect x="0" y="22" width="150" height="10" fill="#d8cfbf"/>
+     <rect x="58" y="0" width="34" height="80" fill="#fffaf0"/>
+     <path d="M54 2 L75 -14 L96 2Z" fill="#c8503a"/>
+     <circle cx="75" cy="18" r="7" fill="#0d5470"/>
+     <g fill="#7cc3d6"><rect x="10" y="40" width="14" height="14"/><rect x="30" y="40" width="14" height="14"/><rect x="106" y="40" width="14" height="14"/><rect x="126" y="40" width="14" height="14"/></g>
+     <rect x="67" y="56" width="16" height="24" fill="#0d5470"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<main id="sections"></main>
+
+<footer class="band">
+ <div class="wrap">
+  <span>2026 표선중학교 학생 주도 프로젝트 발표회</span>
+  <span>발표 자료는 열람 전용입니다. 무단 촬영·배포를 삼가 주세요.</span>
+ </div>
+</footer>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
+ <div class="top">
+  <div><h3 id="vt"></h3><p id="vs"></p></div>
+  <button id="close" aria-label="닫기">닫기</button>
+ </div>
+ <div id="stage"><canvas id="cv" width="1600" height="900"></canvas><div id="shield"></div></div>
+ <div class="bot">
+  <button id="prev" aria-label="이전 장">이전</button>
+  <span id="count"></span>
+  <button id="next" aria-label="다음 장">다음</button>
+ </div>
+</div>
+<div id="guard"></div>
+
+<script>
+{
+/* ───────────────────────────────────────────────
+   자료 넣는 곳
+   - slides: 이미지 파일 경로 목록 (예: "slides/g1-1-01.jpg")
+     PPT를 '그림으로 내보내기'(JPG/PNG) 한 뒤 넣으면 됩니다.
+   - slides가 비어 있으면 '발표 자료 준비 중' 표지가 보입니다.
+   ─────────────────────────────────────────────── */
+const GRADES=[
+ {id:"grade1",no:"1학년",name:"마을 프로젝트",color:"var(--g1)",hex:"#ff8a1f",
+  desc:"우리가 사는 표선 마을을 걷고, 묻고, 기록하며 마을의 이야기와 문제를 찾아낸 프로젝트입니다.",
+  items:[
+   {title:"러너스표선",sum:"표선 한 바퀴를 달리며 우리 동네 러닝 명소를 탐방하는 활동",slides:[]},
+   {title:"마을을찍고마음을담다",sum:"표선의 다양한 모습을 사진으로 담고, 이를 소재로 시를 창작하는 활동",slides:[]},
+   {title:"표선생물도감",sum:"표선에 사는 식물, 동물, 곤충 등 다양한 생물을 탐구하는 활동",slides:[]},
+   {title:"마을과더불어살다",sum:"마을 자원을 활용한 베이킹과 공예 체험 활동",slides:[]},
+   {title:"표선아틀리에",sum:"표선의 자연과 일상을 표현하는 미술 실험 활동",slides:[]},
+   {title:"표선리본",sum:"표선 마을 연계 환경 프로젝트",slides:[]},
+   {title:"표선에코시민",sum:"표선 생태환경 캠페인 활동",slides:[]},
+   {title:"표선사람시민역사사랑반",sum:"4·3 유적지 등 우리 지역의 역사와 문화를 탐구하는 활동",slides:[]},
+   {title:"표선생태명화",sum:"표선의 자연 생태와 명화를 소재로 한 컬러링 활동",slides:[]},
+   {title:"표선바다지킴이",sum:"표선 바닷가 환경 정화 활동",slides:[]},
+   {title:"놀면뭐하니",sum:"우리 지역을 직접 취재하고 인터뷰한 자료를 소개하는 활동",slides:[]},
+   {title:"표선그린나래",sum:"표선 마을 연계 환경 프로젝트",slides:[]},
+   {title:"표선브랜딩",sum:"표선 마을 브랜드 디자인 활동",slides:[]}
+  ]},
+ {id:"grade2",no:"2학년",name:"배움-실천 프로젝트",color:"var(--g2)",hex:"#1ba6a0",
+  desc:"교과에서 배운 것을 생활 속 문제 해결로 옮겨, 직접 만들고 실천해 본 프로젝트입니다.",
+  items:[
+   {title:"독서유랑단",sum:"책과 독서를 주제로 한 탐구 및 배움 실천 활동",slides:[]},
+   {title:"공간지각",sum:"공간을 새롭게 바라보고 더 긍정적인 공간으로 바꾸어 나가는 탐구·실천 프로젝트",slides:[]},
+   {title:"먼나라이웃나라",sum:"동아시아 3국을 탐구하는 활동",slides:[]},
+   {title:"선-실험실",sum:"과학 체험 활동 및 과학 부스 운영",slides:[]},
+   {title:"제주왈주왈",sum:"제주를 이해하기 위한 탐구 활동과 배움 실천",slides:[]},
+   {title:"스포트라이트",sum:"스포츠 탐구 및 배움 실천 활동",slides:[]},
+   {title:"건강탐구반",sum:"건강에 대해 탐구하고 배움을 실천하는 활동",slides:[]},
+   {title:"표선이야기공방",sum:"직접 동화 작가가 되어 보는 동화 창작 프로젝트",slides:[]},
+   {title:"그린리본",sum:"버려진 쓰레기를 새롭게 바꾸는 업사이클링 활동",slides:[]},
+   {title:"표선동물권변호사들",sum:"동물들의 변호사가 되어 동물이 겪는 문제를 찾고 해결 방법을 모색하는 활동",slides:[]},
+   {title:"어쿠스틱브리즈",sum:"통기타 연주 활동",slides:[]},
+   {title:"내면연구소",sum:"내면을 성찰하고 자신을 찾아가는 활동",slides:[]},
+   {title:"표-실험실",sum:"과학 체험 활동 및 과학 부스 운영",slides:[]}
+  ]},
+ {id:"grade3",no:"3학년",name:"공동체 프로젝트",color:"var(--g3)",hex:"#3e6fd8",classes:19,
+  desc:"학교와 지역 공동체가 함께 더 나아지도록 제안하고 협력한 3년 배움의 마무리 프로젝트입니다.",
+  /* cls: 반 번호. 반마다 3~4팀 */
+  items:[
+   {cls:1,title:"attitude",sum:"표선초등학교 돌봄교실을 찾아가 인사, 식사 예절, 젓가락질, 정리정돈 등 생활 예절을 가르친 교육 활동",slides:["slides/3-1-attitude/p-01.jpg", "slides/3-1-attitude/p-02.jpg", "slides/3-1-attitude/p-03.jpg", "slides/3-1-attitude/p-04.jpg", "slides/3-1-attitude/p-05.jpg", "slides/3-1-attitude/p-06.jpg", "slides/3-1-attitude/p-07.jpg", "slides/3-1-attitude/p-08.jpg", "slides/3-1-attitude/p-09.jpg", "slides/3-1-attitude/p-10.jpg", "slides/3-1-attitude/p-11.jpg", "slides/3-1-attitude/p-12.jpg", "slides/3-1-attitude/p-13.jpg", "slides/3-1-attitude/p-14.jpg", "slides/3-1-attitude/p-15.jpg", "slides/3-1-attitude/p-16.jpg", "slides/3-1-attitude/p-17.jpg", "slides/3-1-attitude/p-18.jpg", "slides/3-1-attitude/p-19.jpg", "slides/3-1-attitude/p-20.jpg", "slides/3-1-attitude/p-21.jpg", "slides/3-1-attitude/p-22.jpg", "slides/3-1-attitude/p-23.jpg", "slides/3-1-attitude/p-24.jpg"]},
+   {cls:1,title:"키티비티",sum:"표선어린이집을 찾아가 마들렌 꾸미기 체험으로 어린이들의 소근육 발달을 돕고, 의사소통과 갈등 해결 방법을 알려 준 봉사 활동",slides:["slides/3-1-kitibiti/p-01.jpg", "slides/3-1-kitibiti/p-02.jpg", "slides/3-1-kitibiti/p-03.jpg", "slides/3-1-kitibiti/p-04.jpg", "slides/3-1-kitibiti/p-05.jpg", "slides/3-1-kitibiti/p-06.jpg", "slides/3-1-kitibiti/p-07.jpg", "slides/3-1-kitibiti/p-08.jpg", "slides/3-1-kitibiti/p-09.jpg", "slides/3-1-kitibiti/p-10.jpg", "slides/3-1-kitibiti/p-11.jpg", "slides/3-1-kitibiti/p-12.jpg", "slides/3-1-kitibiti/p-13.jpg", "slides/3-1-kitibiti/p-14.jpg", "slides/3-1-kitibiti/p-15.jpg", "slides/3-1-kitibiti/p-16.jpg", "slides/3-1-kitibiti/p-17.jpg", "slides/3-1-kitibiti/p-18.jpg", "slides/3-1-kitibiti/p-19.jpg", "slides/3-1-kitibiti/p-20.jpg", "slides/3-1-kitibiti/p-21.jpg", "slides/3-1-kitibiti/p-22.jpg", "slides/3-1-kitibiti/p-23.jpg", "slides/3-1-kitibiti/p-24.jpg", "slides/3-1-kitibiti/p-25.jpg", "slides/3-1-kitibiti/p-26.jpg", "slides/3-1-kitibiti/p-27.jpg", "slides/3-1-kitibiti/p-28.jpg", "slides/3-1-kitibiti/p-29.jpg", "slides/3-1-kitibiti/p-30.jpg", "slides/3-1-kitibiti/p-31.jpg", "slides/3-1-kitibiti/p-32.jpg", "slides/3-1-kitibiti/p-33.jpg", "slides/3-1-kitibiti/p-34.jpg", "slides/3-1-kitibiti/p-35.jpg", "slides/3-1-kitibiti/p-36.jpg", "slides/3-1-kitibiti/p-37.jpg", "slides/3-1-kitibiti/p-38.jpg", "slides/3-1-kitibiti/p-39.jpg"]},
+   {cls:1,title:"아프리카 커넥트",sum:"아프리카 여행 정보를 담은 팸플릿과 클레이 스톱모션 홍보 영상을 만들어 아프리카 관광 활성화와 지역사회 발전을 돕는 홍보 활동",slides:["slides/3-1-africa/p-01.jpg", "slides/3-1-africa/p-02.jpg", "slides/3-1-africa/p-03.jpg", "slides/3-1-africa/p-04.jpg", "slides/3-1-africa/p-05.jpg", "slides/3-1-africa/p-06.jpg", "slides/3-1-africa/p-07.jpg", "slides/3-1-africa/p-08.jpg", "slides/3-1-africa/p-09.jpg", "slides/3-1-africa/p-10.jpg", "slides/3-1-africa/p-11.jpg", "slides/3-1-africa/p-12.jpg", "slides/3-1-africa/p-13.jpg", "slides/3-1-africa/p-14.jpg", "slides/3-1-africa/p-15.jpg", "slides/3-1-africa/p-16.jpg", "slides/3-1-africa/p-17.jpg", "slides/3-1-africa/p-18.jpg", "slides/3-1-africa/p-19.jpg", "slides/3-1-africa/p-20.jpg", "slides/3-1-africa/p-21.jpg", "slides/3-1-africa/p-22.jpg", "slides/3-1-africa/p-23.jpg", "slides/3-1-africa/p-24.jpg", "slides/3-1-africa/p-25.jpg", "slides/3-1-africa/p-26.jpg", "slides/3-1-africa/p-27.jpg", "slides/3-1-africa/p-28.jpg", "slides/3-1-africa/p-29.jpg", "slides/3-1-africa/p-30.jpg", "slides/3-1-africa/p-31.jpg", "slides/3-1-africa/p-32.jpg", "slides/3-1-africa/p-33.jpg", "slides/3-1-africa/p-34.jpg", "slides/3-1-africa/p-35.jpg", "slides/3-1-africa/p-36.jpg"]},
+   {cls:2,title:"인H.",sum:"버스를 기다릴 곳이 없는 표선 청소년들을 위해 설문으로 근거를 모으고, 면장·도의원·도지사·교육감 면담과 정책 제안서, 에세이 『어른들에게 속았수다』로 무료 안전 공간 마련을 제안한 활동",slides:["slides/3-2-inh/p-01.jpg", "slides/3-2-inh/p-02.jpg", "slides/3-2-inh/p-03.jpg", "slides/3-2-inh/p-04.jpg", "slides/3-2-inh/p-05.jpg", "slides/3-2-inh/p-06.jpg", "slides/3-2-inh/p-07.jpg", "slides/3-2-inh/p-08.jpg", "slides/3-2-inh/p-09.jpg", "slides/3-2-inh/p-10.jpg", "slides/3-2-inh/p-11.jpg", "slides/3-2-inh/p-12.jpg", "slides/3-2-inh/p-13.jpg", "slides/3-2-inh/p-14.jpg", "slides/3-2-inh/p-15.jpg", "slides/3-2-inh/p-16.jpg", "slides/3-2-inh/p-17.jpg", "slides/3-2-inh/p-18.jpg", "slides/3-2-inh/p-19.jpg", "slides/3-2-inh/p-20.jpg", "slides/3-2-inh/p-21.jpg", "slides/3-2-inh/p-22.jpg", "slides/3-2-inh/p-23.jpg", "slides/3-2-inh/p-24.jpg", "slides/3-2-inh/p-25.jpg", "slides/3-2-inh/p-26.jpg", "slides/3-2-inh/p-27.jpg", "slides/3-2-inh/p-28.jpg", "slides/3-2-inh/p-29.jpg", "slides/3-2-inh/p-30.jpg", "slides/3-2-inh/p-31.jpg", "slides/3-2-inh/p-32.jpg", "slides/3-2-inh/p-33.jpg", "slides/3-2-inh/p-34.jpg", "slides/3-2-inh/p-35.jpg", "slides/3-2-inh/p-36.jpg", "slides/3-2-inh/p-37.jpg", "slides/3-2-inh/p-38.jpg", "slides/3-2-inh/p-39.jpg", "slides/3-2-inh/p-40.jpg", "slides/3-2-inh/p-41.jpg", "slides/3-2-inh/p-42.jpg", "slides/3-2-inh/p-43.jpg", "slides/3-2-inh/p-44.jpg", "slides/3-2-inh/p-45.jpg", "slides/3-2-inh/p-46.jpg", "slides/3-2-inh/p-47.jpg", "slides/3-2-inh/p-48.jpg", "slides/3-2-inh/p-49.jpg", "slides/3-2-inh/p-50.jpg", "slides/3-2-inh/p-51.jpg", "slides/3-2-inh/p-52.jpg", "slides/3-2-inh/p-53.jpg", "slides/3-2-inh/p-54.jpg", "slides/3-2-inh/p-55.jpg"]},
+   {cls:2,title:"이음",sum:"노인에 대한 편견을 줄이고 세대 갈등을 완화하기 위해 표선노인복지센터 봉사, 노인 유형 테스트 제작, 동화책 『그림자가 사라진 마을』 제작을 실천한 프로젝트",slides:["slides/3-2-ieum/p-01.jpg", "slides/3-2-ieum/p-02.jpg", "slides/3-2-ieum/p-03.jpg", "slides/3-2-ieum/p-04.jpg", "slides/3-2-ieum/p-05.jpg", "slides/3-2-ieum/p-06.jpg", "slides/3-2-ieum/p-07.jpg", "slides/3-2-ieum/p-08.jpg", "slides/3-2-ieum/p-09.jpg", "slides/3-2-ieum/p-10.jpg", "slides/3-2-ieum/p-11.jpg", "slides/3-2-ieum/p-12.jpg", "slides/3-2-ieum/p-13.jpg", "slides/3-2-ieum/p-14.jpg", "slides/3-2-ieum/p-15.jpg", "slides/3-2-ieum/p-16.jpg", "slides/3-2-ieum/p-17.jpg", "slides/3-2-ieum/p-18.jpg", "slides/3-2-ieum/p-19.jpg", "slides/3-2-ieum/p-20.jpg", "slides/3-2-ieum/p-21.jpg", "slides/3-2-ieum/p-22.jpg", "slides/3-2-ieum/p-23.jpg", "slides/3-2-ieum/p-24.jpg", "slides/3-2-ieum/p-25.jpg", "slides/3-2-ieum/p-26.jpg", "slides/3-2-ieum/p-27.jpg", "slides/3-2-ieum/p-28.jpg", "slides/3-2-ieum/p-29.jpg", "slides/3-2-ieum/p-30.jpg", "slides/3-2-ieum/p-31.jpg", "slides/3-2-ieum/p-32.jpg", "slides/3-2-ieum/p-33.jpg", "slides/3-2-ieum/p-34.jpg", "slides/3-2-ieum/p-35.jpg", "slides/3-2-ieum/p-36.jpg", "slides/3-2-ieum/p-37.jpg", "slides/3-2-ieum/p-38.jpg", "slides/3-2-ieum/p-39.jpg", "slides/3-2-ieum/p-40.jpg", "slides/3-2-ieum/p-41.jpg", "slides/3-2-ieum/p-42.jpg", "slides/3-2-ieum/p-43.jpg", "slides/3-2-ieum/p-44.jpg", "slides/3-2-ieum/p-45.jpg", "slides/3-2-ieum/p-46.jpg", "slides/3-2-ieum/p-47.jpg", "slides/3-2-ieum/p-48.jpg", "slides/3-2-ieum/p-49.jpg", "slides/3-2-ieum/p-50.jpg", "slides/3-2-ieum/p-51.jpg", "slides/3-2-ieum/p-52.jpg", "slides/3-2-ieum/p-53.jpg", "slides/3-2-ieum/p-54.jpg", "slides/3-2-ieum/p-55.jpg", "slides/3-2-ieum/p-56.jpg", "slides/3-2-ieum/p-57.jpg", "slides/3-2-ieum/p-58.jpg", "slides/3-2-ieum/p-59.jpg"]},
+   {cls:2,title:"웃음 치료단",sum:"독거노인의 외로움을 덜기 위해 노인회관 청소·말벗 봉사를 하고, 뜨개질 키링을 만들어 판매한 수익으로 물품을 기부한 나눔 활동",slides:["slides/3-2-smile/p-01.jpg", "slides/3-2-smile/p-02.jpg", "slides/3-2-smile/p-03.jpg", "slides/3-2-smile/p-04.jpg", "slides/3-2-smile/p-05.jpg", "slides/3-2-smile/p-06.jpg", "slides/3-2-smile/p-07.jpg", "slides/3-2-smile/p-08.jpg", "slides/3-2-smile/p-09.jpg", "slides/3-2-smile/p-10.jpg", "slides/3-2-smile/p-11.jpg", "slides/3-2-smile/p-12.jpg", "slides/3-2-smile/p-13.jpg", "slides/3-2-smile/p-14.jpg", "slides/3-2-smile/p-15.jpg", "slides/3-2-smile/p-16.jpg", "slides/3-2-smile/p-17.jpg", "slides/3-2-smile/p-18.jpg", "slides/3-2-smile/p-19.jpg", "slides/3-2-smile/p-20.jpg", "slides/3-2-smile/p-21.jpg", "slides/3-2-smile/p-22.jpg", "slides/3-2-smile/p-23.jpg", "slides/3-2-smile/p-24.jpg", "slides/3-2-smile/p-25.jpg", "slides/3-2-smile/p-26.jpg", "slides/3-2-smile/p-27.jpg", "slides/3-2-smile/p-28.jpg", "slides/3-2-smile/p-29.jpg", "slides/3-2-smile/p-30.jpg", "slides/3-2-smile/p-31.jpg", "slides/3-2-smile/p-32.jpg"]},
+   {cls:3,title:"PGV",sum:"직접 만든 영상을 감상하고, 영상 속 인물 소개와 퀴즈 풀기, 감상문 쓰기를 함께하는 부스. 딱지치기에서 이긴 사람에게는 소정의 선물을 드립니다.",slides:[]},
+   {cls:3,title:"표선갤러리",sum:"지역을 직접 찾아가 만든 홍보 영상을 상영하고, 관람객의 감상과 후기를 벽에 전시하는 부스",slides:[]},
+   {cls:3,title:"JYS",sum:"친환경 화장품 브랜드를 소개하고 직접 만든 가이드북을 볼 수 있는 부스",slides:[]},
+   {cls:4,title:"제주FOOD",sum:"잊혀 가는 제주 전통 음식을 SNS로 알리는 활동",slides:[]},
+   {cls:4,title:"가게부",sum:"표선 지역의 맛집을 소개하는 '가게부' 활동",slides:[]},
+   {cls:4,title:"주제를 제주로",sum:"제주를 주제로 제주의 이모저모를 소개하는 활동",slides:[]},
+   {cls:4,title:"장우성",sum:"제주의 역사와 주요 신화를 조사하고, 이를 소개하는 팸플릿을 제작해 배부하는 활동",slides:[]},
+   {cls:5,title:"스포치교실",sum:"운동을 어려워하는 친구들에게 피구를 가르쳐 체력 증진을 도운 활동",slides:[]},
+   {cls:5,title:"공친자들",sum:"사람들에게 가장 잘 맞는 공부법을 찾아 주는 활동",slides:[]},
+   {cls:5,title:"IB Bridge",sum:"IB 교육의 목적, 학습자상, ATL 등 IB에 관한 정보를 퀴즈로 알아보는 활동",slides:[]},
+   {cls:5,title:"에코브릿지",sum:"텀블러 사용을 권장하는 환경 캠페인",slides:[]},
+   {cls:6,title:"3분까진 필요없어",sum:"쉽고 건강한 간식 만드는 법을 알려 주어 불량식품을 멀리하도록 돕는 활동",slides:[]},
+   {cls:6,title:"D-(디하이픈)",sum:"비건 등 디저트를 마음껏 먹기 어려운 사람들을 위해, 모두가 먹을 수 있는 디저트 레시피를 만드는 프로젝트",slides:[]},
+   {cls:6,title:"갈팡질팡",sum:"갈파래 문제를 조사·연구하고 해결 방안을 마련하는 활동",slides:[]},
+   {cls:6,title:"곤충박사 오강인",sum:"곤충에 대한 인식을 바꾸는 인식 개선 프로그램",slides:[]},
+   {cls:7,title:"이끾끼",sum:"이끼",slides:[]},
+   {cls:7,title:"4월의 이야기",sum:"누구나 4·3을 쉽게 이해하고, 다시 한번 기억할 수 있도록 돕는 활동",slides:[]},
+   {cls:7,title:"블루웨이브",sum:"해양 쓰레기의 심각성을 알리고 우리가 할 수 있는 해결 방법을 제시하는 프로그램",slides:[]},
+   {cls:8,title:"한입 제주",sum:"제주 표선에 숨은 맛집을 찾아 직접 인터뷰하고 소개하는 부스",slides:[]},
+   {cls:8,title:"쿠키기부",sum:"쿠키를 만들며 들인 노력을 담은 베이킹 프로젝트 소개",slides:[]},
+   {cls:8,title:"쓰래기 봉그기",sum:"표선 해수욕장의 쓰레기를 주워 모으고, 이를 데이터로 정리하는 활동",slides:[]},
+   {cls:9,title:"현빈이의 운동 교실",sum:"운동에 대한 거리감을 조금이나마 줄여 주는 체험 부스",slides:[]},
+   {cls:9,title:"비만 장담모한다",sum:"초등학생들을 대상으로 직접 운동을 지도하는 활동",slides:[]},
+   {cls:9,title:"건강한 TMI",sum:"건강한 생활 습관을 실천할 수 있도록 유익한 건강 상식을 전하는 부스",slides:[]},
+   {cls:9,title:"까망돌",sum:"현무암의 열 저장 원리와 친환경 난방 아이디어를 실험 데이터와 모형으로 직접 확인하는 부스",slides:[]},
+   {cls:10,title:"뚝딱이들",sum:"전시와 발표자의 설명을 듣고, '어릴 적 만들기 활동을 많이 할수록 협동심과 창의성이 자랄까?'라는 질문에 스티커로 자기 생각을 표시하는 부스",slides:[]},
+   {cls:10,title:"중3준3",sum:"운동 전후의 높이 변화를 측정하고 포스트잇으로 결과를 전시해, 운동 신경 향상을 보여 주는 전시",slides:[]},
+   {cls:10,title:"리틀 스텝 (Little Step)",sum:"해변 생태계에 악영향을 주는 해양 환경 문제에 대한 인식 개선 활동",slides:[]},
+   {cls:10,title:"포웨어(for wear)",sum:"헌 옷으로 인형과 팔찌를 만들며 지속 가능한 소비와 재활용을 직접 경험하는 활동. 버려질 뻔한 옷이 새롭게 태어나는 과정을 통해 지구온난화에 대한 경각심과 리사이클링에 대한 긍정적인 인식을 높입니다.",slides:[]},
+   {cls:11,title:"NOVA",sum:"현대 사회 속 인권 문제를 다룬 그림책 프로젝트",slides:[]},
+   {cls:11,title:"이음표",sum:"표선 지역의 교육 격차 해소를 위한 교육 봉사와 영어 동화 제작",slides:[]},
+   {cls:11,title:"시나브로",sum:"동물과 공존하는 세상을 위한 그림책 읽기와 예술 작품 전시",slides:[]},
+   {cls:12,title:"계란찜장인",sum:"제주 유기동물의 현실을 알리고 공존의 의미를 나누는 발표·체험 활동",slides:[]},
+   {cls:12,title:"가온누리",sum:"제주 유기동물 문제의 심각성을 알리는 발표·체험 활동",slides:[]},
+   {cls:12,title:"김홍",sum:"유기견 인식 개선을 위한 조사와 봉사 활동, 그 과정에서의 탐구와 성장 이야기",slides:[]},
+   {cls:13,title:"니하오 차이나",sum:"중국어를 배우며 세계 여러 나라를 이해하고, 한자어가 많은 교과 학습에 필요한 문해력을 기르는 활동",slides:[]},
+   {cls:13,title:"3S",sum:"언어의 유영",slides:[]},
+   {cls:13,title:"TSL",sum:"천문학 지식을 함께 나누는 활동",slides:[]},
+   {cls:13,title:"온",sum:"노년층을 위한 AI 활용 방법을 체험하고, 노년층과 AI에 관한 랜덤 퀴즈 뽑기로 함께 탐구하는 활동",slides:[]},
+   {cls:14,title:"우리지역 맛집사냥꾼",sum:"",slides:[]},
+   {cls:14,title:"솔의 눈",sum:"카페인에 대한 정보를 알려 주는 활동",slides:[]},
+   {cls:14,title:"S.T.E.P",sum:"제주의 관광지화로 생긴 여러 변화를 소개하고, 우리가 실천할 수 있는 행동을 제안하는 활동",slides:[]},
+   {cls:15,title:"잇다(IT-DA)",sum:"에너지를 절약하고 탄소 배출을 줄이기 위한 자동 소등기 제작",slides:[]},
+   {cls:15,title:"오션뷰(Ocean view)",sum:"해양 오염의 심각성을 알리는 활동",slides:[]},
+   {cls:15,title:"매쓰띵킹(math thinking)",sum:"만들기를 통한 쉽고 재미있는 수학 활동으로 초등학생의 사고력과 흥미를 높이는 활동",slides:[]},
+   {cls:15,title:"미쉐린스타희수",sum:"제주도 특산물을 찾아 소개하는 활동",slides:[]},
+   {cls:16,title:"제주진지(JEJU JINJI)",sum:"",slides:[]},
+   {cls:16,title:"민우혁",sum:"",slides:[]},
+   {cls:16,title:"제주 앞바다",sum:"제주 앞바다 환경 오염 문제의 심각성을 알리는 활동",slides:[]},
+   {cls:17,title:"어글리 팜 (Ugly Farm)",sum:"못난이 바나나 모찌 나눔, 인스타그램 행사, 퀴즈 행사로 못난이 농산물에 대한 인식을 바꾸는 활동",slides:[]},
+   {cls:17,title:"CBK",sum:"수입 농산물보다 제주 특산물을 먼저 찾는 환경을 만드는 일의 중요성을 알리고 실천을 이끄는 활동",slides:[]},
+   {cls:17,title:"전부다 조준",sum:"하루 중 가장 오래 머무는 곳, 학교를 깨끗하게 만드는 학교 정화 활동",slides:[]},
+   {cls:17,title:"바당",sum:"제주도 외래종 문제의 심각성을 알리는 활동",slides:[]},
+   {cls:18,title:"색깔있네",sum:"색을 통해 자신을 알아가고 이해하며, 색채심리학 전시로 색채심리학을 배울 수 있는 활동",slides:[]},
+   {cls:18,title:"동물 발자국",sum:"퀴즈로 알고 있는 지식을 점검하고, 작품 전시로 동물과 환경 문제의 심각성을 알리는 활동",slides:[]},
+   {cls:18,title:"드림아트(Dream Art)",sum:"룰렛 활동으로 환경 보호와 업사이클링을 알아보며 학생들의 관심과 흥미를 이끄는 활동",slides:[]},
+   {cls:18,title:"See:Clear",sum:"자연에서 분해되지 않는 쓰레기를 직접 재활용한 업사이클링 작품으로 해양 쓰레기의 심각성을 알리고 해양 생태계에 대한 관심을 이끄는 활동",slides:[]},
+   {cls:19,title:"벨롱마르",sum:"아름다운 제주 환경을 해치는 쓰레기 문제의 심각성을 알리고, 해결 방법을 함께 고민하는 부스",slides:[]},
+   {cls:19,title:"제주바당지기",sum:"제주 바다의 가치와 그곳에 사는 생물들의 특별함을 알려 관심을 이끄는 활동",slides:[]},
+   {cls:19,title:"동로깅",sum:"쓰레기를 주우며 쓰레기에 대한 인식 변화를 이끄는 플로깅 활동",slides:[]}
+  ]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const card=(g,gi,it,ii)=>`
+    <button class="card" data-g="${gi}" data-i="${ii}">
+     <div class="cv" style="background:linear-gradient(135deg,${g.hex},${g.hex}cc)"><small>${g.classes?`${it.cls}반`:esc(g.no)}</small>${esc(it.title)}</div>
+     <div class="bd">${it.team?`<span class="tm">${esc(it.team)}</span>`:""}<p class="sm">${esc(it.sum||"활동 소개 준비 중")}</p><span class="go">${g.sample||it.slides?.length?"자료 보기 →":"발표 자료 준비 중"}</span></div>
+    </button>`;
+const classView=(g,gi)=>{
+ const nums=Array.from({length:g.classes},(_,k)=>k+1);
+ const has=n=>g.items.some(it=>it.cls===n);
+ return `<div class="chips" role="group" aria-label="반 선택">
+   <button class="chip" aria-pressed="true" data-c="all">전체</button>
+   ${nums.map(n=>`<button class="chip${has(n)?"":" off"}" aria-pressed="false" data-c="${n}">${n}반</button>`).join("")}
+  </div>
+  ${nums.map(n=>{const its=g.items.map((it,ii)=>[it,ii]).filter(([it])=>it.cls===n);
+   return `<div class="cls" data-c="${n}"${its.length?"":" hidden"}>
+    <h3>공동체 프로젝트 ${n}반 <span>${its.length?its.length+"팀":""}</span></h3>
+    ${its.length?`<div class="cards">${its.map(([it,ii])=>card(g,gi,it,ii)).join("")}</div>`:`<div class="empty">아직 등록된 팀이 없습니다.</div>`}
+   </div>`}).join("")}`;
+};
+
+document.getElementById("sections").innerHTML=GRADES.map((g,gi)=>`
+ <section class="grade band" id="${g.id}">
+  <div class="wrap">
+   <div class="head">
+    <span class="badge" style="background:${g.color}">${gi+1}</span>
+    <div><h2>${esc(g.no)} ${esc(g.name)}</h2><p>${esc(g.desc)}</p></div>
+   </div>
+   ${g.classes?classView(g,gi):g.items.length?`<div class="cards">${g.items.map((it,ii)=>card(g,gi,it,ii)).join("")}</div>`:`<div class="empty">아직 등록된 자료가 없습니다.</div>`}
+   ${g.sample?`<p class="note">현재 카드는 화면 확인용 예시입니다.</p>`:""}
+  </div>
+ </section>`).join("");
+
+/* ── 뷰어 ── */
+const V=document.getElementById("viewer"),cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const $=id=>document.getElementById(id);
+let cur=null,page=0,lastFocus=null;
+const cache={};
+
+function sampleSlides(g,it){
+ if(!g.sample)return [{kind:"cover"}];
+ return [
+  {kind:"cover"},
+  {kind:"text",h:"우리가 찾은 질문",b:[it.sum,"왜 이 문제가 중요할까요?","누구와 함께 해결할 수 있을까요?"]},
+  {kind:"text",h:"활동 과정",b:["1단계 · 현장 조사와 인터뷰","2단계 · 자료 정리와 원인 분석","3단계 · 해결 방법 실천하기"]},
+  {kind:"text",h:"배우고 느낀 점",b:["함께 계획하고 역할을 나누는 법을 배웠습니다.","작은 실천도 변화를 만든다는 것을 알게 되었습니다."]}
+ ];
+}
+
+function wrapText(t,x,y,max,lh){
+ let line="";
+ for(const ch of t){const test=line+ch;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y);line=ch;y+=lh}else line=test}
+ ctx.fillText(line,x,y);return y+lh;
+}
+
+function watermark(){
+ ctx.save();ctx.globalAlpha=.09;ctx.fillStyle="#000";ctx.font='600 34px "Noto Sans KR",sans-serif';
+ ctx.translate(800,450);ctx.rotate(-Math.PI/7);
+ for(let y=-900;y<=900;y+=170)for(let x=-1400;x<=1400;x+=560)ctx.fillText("표선중학교 · 열람 전용",x+(y/170%2?280:0),y);
+ ctx.restore();
+}
+
+function drawSample(s,g,it,n,total){
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,1600,900);
+ if(s.kind==="cover"){
+  ctx.fillStyle=g.hex;ctx.fillRect(0,0,1600,900);
+  ctx.fillStyle="#ffffff26";ctx.beginPath();ctx.arc(1380,180,300,0,7);ctx.fill();
+  ctx.fillStyle="#fff";ctx.font='600 40px "Noto Sans KR",sans-serif';ctx.fillText(`${g.no} ${g.name}${it.cls?` ${it.cls}반`:""}`,110,330);
+  ctx.font='110px "Do Hyeon",sans-serif';wrapText(it.title,110,470,1300,120);
+  ctx.font='600 44px "Noto Sans KR",sans-serif';{const t=it.team||it.sum||"";wrapText(t.length>58?t.slice(0,56)+"…":t,110,720,1380,60);}
+ }else{
+  ctx.fillStyle=g.hex;ctx.fillRect(0,0,24,900);
+  ctx.fillStyle="#0c2633";ctx.font='80px "Do Hyeon",sans-serif';ctx.fillText(s.h,120,200);
+  ctx.font='42px "Noto Sans KR",sans-serif';let y=340;
+  for(const b of s.b){ctx.fillStyle=g.hex;ctx.beginPath();ctx.arc(136,y-14,10,0,7);ctx.fill();ctx.fillStyle="#2b4652";y=wrapText(b,170,y,1300,60)+30}
+  ctx.fillStyle="#8aa2ad";ctx.font='28px "Noto Sans KR",sans-serif';ctx.fillText(it.team?`${it.title} · ${it.team}`:it.title,120,830);
+ }
+ ctx.fillStyle=g.sample?"#00000070":"#ffffffd0";ctx.font='600 26px "Noto Sans KR",sans-serif';ctx.textAlign="right";ctx.fillText(g.sample?"예시 슬라이드":"발표 자료 준비 중",1500,850);ctx.textAlign="left";
+}
+
+function loadImg(src){
+ return cache[src]||(cache[src]=new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src}));
+}
+
+async function draw(){
+ const {g,it,slides}=cur,s=slides[page];
+ for(const n of [slides[page+1],slides[page+2]])if(typeof n==="string")loadImg(n).catch(()=>{});
+ $("count").textContent=`${page+1} / ${slides.length}`;
+ $("prev").disabled=page===0;$("next").disabled=page===slides.length-1;
+ if(typeof s==="string"){
+  try{const im=await loadImg(s);
+   cv.width=im.naturalWidth;cv.height=im.naturalHeight;ctx.drawImage(im,0,0);
+   const k=cv.width/1600;ctx.save();ctx.scale(k,cv.height/900);watermark();ctx.restore();
+  }catch{cv.width=1600;cv.height=900;ctx.fillStyle="#fff";ctx.fillRect(0,0,1600,900);ctx.fillStyle="#c8371e";ctx.font='40px "Noto Sans KR",sans-serif';ctx.fillText("자료를 불러오지 못했습니다.",120,450)}
+ }else{cv.width=1600;cv.height=900;drawSample(s,g,it,page,slides.length);watermark()}
+}
+
+function open(gi,ii){
+ const g=GRADES[gi],it=g.items[ii];
+ cur={g,it,slides:it.slides&&it.slides.length?it.slides:sampleSlides(g,it)};page=0;
+ $("vt").textContent=it.title;$("vs").textContent=`${g.no} ${g.name}${it.cls?` ${it.cls}반`:""} · ${it.team||it.sum||"활동 소개 준비 중"}`;
+ lastFocus=document.activeElement;V.classList.add("open");document.body.style.overflow="hidden";
+ draw();$("close").focus();
+}
+function close(){V.classList.remove("open");document.body.style.overflow="";cur=null;lastFocus?.focus()}
+function go(d){if(!cur)return;const n=page+d;if(n<0||n>=cur.slides.length)return;page=n;draw()}
+
+document.getElementById("sections").addEventListener("click",e=>{
+ const c=e.target.closest(".card");if(c)return open(+c.dataset.g,+c.dataset.i);
+ const ch=e.target.closest(".chip");if(!ch)return;
+ const sec=ch.closest("section"),v=ch.dataset.c;
+ sec.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b===ch));
+ sec.querySelectorAll(".cls").forEach(d=>{d.hidden=v==="all"?!d.querySelector(".card"):d.dataset.c!==v});
+});
+addEventListener("claude:export",e=>{for(const g of GRADES)if(g.classes)e.detail.setRows(`#${g.id} .cls`,g.items.map(it=>({"반":`${it.cls}반`,"팀":it.title,"활동 내용":it.sum})))});
+$("close").onclick=close;$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+
+/* 스와이프 */
+let sx=null;
+$("shield").addEventListener("pointerdown",e=>{sx=e.clientX});
+$("shield").addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+
+/* ── 다운로드·복사 억제 ── */
+const block=e=>{e.preventDefault();return false};
+for(const t of["contextmenu","dragstart","copy","cut","selectstart"])document.addEventListener(t,block);
+document.addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
+ if(m&&["s","p","c","u","a"].includes(k))return block(e);
+ if(k==="f12"||(m&&e.shiftKey&&["i","j","c"].includes(k)))return block(e);
+ if(!cur)return;
+ if(k==="escape")close();
+ else if(k==="arrowright")go(1);
+ else if(k==="arrowleft")go(-1);
+});
+window.addEventListener("beforeprint",()=>{$("guard").style.display="block"});
+window.addEventListener("afterprint",()=>{$("guard").style.display="none"});
+
+document.fonts?.ready.then(()=>{if(cur)draw()});
+}
+</script>
+</body>
+</html>
